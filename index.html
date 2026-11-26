@@ -5,45 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Instituto MEDIVA | Capacitação e Desenvolvimento Profissional</title>
   <meta name="description" content="Capacitações presenciais e híbridas em Saúde e Educação para equipes e instituições. Formação prática, científica e adaptada às necessidades de cada público.">
-  
   <link rel="icon" type="image/png" href="/assets/mediva-logo-new.png" />
 </head>
 <body class="bg-brand-white text-brand-text font-sans antialiased">
 
   <!-- Header -->
-  <header id="main-header" class="fixed w-full top-0 z-50 bg-transparent transition-all duration-500 py-4">
+  <header id="main-header" class="fixed w-full top-0 z-50 bg-transparent transition-all duration-300 ease-out py-4">
     <div class="container-custom flex items-center justify-between">
       <!-- Logo -->
       <a href="#inicio" class="flex items-center" aria-label="Instituto MEDIVA - Página Inicial">
-        <img src="/assets/mediva-logo-with-text.png" alt="Instituto MEDIVA Logo" class="h-20 md:h-24 w-auto object-contain transition-all duration-300" />
+        <img src="/assets/mediva-logo-with-text.png" alt="Instituto MEDIVA Logo" class="h-14 md:h-16 w-auto object-contain transition-all duration-300" />
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7">
-        <a href="#inicio" class="text-sm font-semibold hover:text-brand-gold transition-colors">Início</a>
-        
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+        <a href="#inicio" class="text-sm font-medium hover:text-brand-gold transition-colors">Início</a>
+
         <!-- Dropdown Capacitações -->
         <div class="relative group">
-          <a href="#capacitacoes" class="text-sm font-semibold hover:text-brand-gold transition-colors inline-flex items-center gap-1.5 py-2">
+          <a href="#capacitacoes" class="text-sm font-medium hover:text-brand-gold transition-colors inline-flex items-center gap-1 py-2">
             <span>Capacitações</span>
-            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180"></i>
           </a>
-          <div class="absolute top-full left-0 w-64 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-100 p-2 hidden group-hover:flex flex-col gap-1 transition-all duration-200 z-50">
-            <a href="#saude" class="px-4 py-3 rounded-xl hover:bg-slate-50 transition-colors flex flex-col">
-              <span class="text-[10px] uppercase font-bold text-brand-gold tracking-wider">Atenção Primária & Equipes</span>
-              <span class="text-sm font-bold text-brand-navy">Capacitações em Saúde</span>
-            </a>
-            <a href="#educacao" class="px-4 py-3 rounded-xl hover:bg-slate-50 transition-colors flex flex-col">
-              <span class="text-[10px] uppercase font-bold text-brand-gold tracking-wider">Escolas & Redes de Ensino</span>
-              <span class="text-sm font-bold text-brand-navy">Capacitações em Educação</span>
-            </a>
+          <div class="dropdown-panel absolute top-full left-0 pt-2 hidden group-hover:block z-50">
+            <div class="w-64 bg-white rounded-2xl shadow-lg border border-slate-100 p-2 flex flex-col gap-1">
+              <a href="#saude" class="px-4 py-3 rounded-xl hover:bg-slate-50 transition-colors flex flex-col">
+                <span class="text-[10px] uppercase font-bold text-[#8c7420] tracking-wider">Atenção Primária & Equipes</span>
+                <span class="text-sm font-semibold text-brand-navy">Capacitações em Saúde</span>
+              </a>
+              <a href="#educacao" class="px-4 py-3 rounded-xl hover:bg-slate-50 transition-colors flex flex-col">
+                <span class="text-[10px] uppercase font-bold text-[#8c7420] tracking-wider">Escolas & Redes de Ensino</span>
+                <span class="text-sm font-semibold text-brand-navy">Capacitações em Educação</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <a href="#saude" class="text-sm font-semibold hover:text-brand-gold transition-colors">Saúde</a>
-        <a href="#educacao" class="text-sm font-semibold hover:text-brand-gold transition-colors">Educação</a>
-        <a href="#solucoes" class="text-sm font-semibold hover:text-brand-gold transition-colors">Soluções Institucionais</a>
-        <a href="#sobre" class="text-sm font-semibold hover:text-brand-gold transition-colors">Sobre a MEDIVA</a>
+        <a href="#apostila" class="text-sm font-medium hover:text-brand-gold transition-colors inline-flex items-center gap-1.5">
+          <span>Manual SOAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        </a>
+        <a href="#solucoes" class="text-sm font-medium hover:text-brand-gold transition-colors">Soluções</a>
+        <a href="#sobre" class="text-sm font-medium hover:text-brand-gold transition-colors">Sobre</a>
       </nav>
 
       <!-- CTA -->
@@ -53,91 +56,95 @@
 
       <!-- Mobile Menu Button -->
       <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden text-brand-navy p-2">
-        <i data-lucide="menu"></i>
+        <i data-lucide="menu" class="w-6 h-6"></i>
       </button>
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl flex-col py-6 px-6 gap-4 lg:hidden border-t border-gray-100">
+    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-lg flex-col py-6 px-6 gap-4 lg:hidden border-t border-slate-100">
       <a href="#inicio" class="text-base font-semibold text-brand-navy">Início</a>
-      <div class="border-y border-slate-100 py-3 flex flex-col gap-2">
-        <span class="text-xs uppercase font-bold text-brand-gold tracking-widest">Capacitações</span>
-        <a href="#saude" class="text-sm font-semibold text-brand-navy pl-3 border-l-2 border-brand-gold">Capacitações em Saúde</a>
-        <a href="#educacao" class="text-sm font-semibold text-brand-navy pl-3 border-l-2 border-brand-navy">Capacitações em Educação</a>
+      <div class="border-y border-slate-100 py-3 flex flex-col gap-2.5">
+        <span class="text-[11px] uppercase font-bold text-[#8c7420] tracking-widest">Capacitações</span>
+        <a href="#saude" class="text-sm font-medium text-brand-navy pl-3 border-l-2 border-brand-gold">Capacitações em Saúde</a>
+        <a href="#educacao" class="text-sm font-medium text-brand-navy pl-3 border-l-2 border-brand-navy">Capacitações em Educação</a>
       </div>
+      <a href="#apostila" class="text-base font-semibold text-brand-navy flex items-center justify-between">
+        <span>Manual SOAP (Apostila)</span>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-[#8c7420] bg-brand-gold/15 px-2 py-0.5 rounded-full">Novo</span>
+      </a>
       <a href="#solucoes" class="text-base font-semibold text-brand-navy">Soluções Institucionais</a>
-      <a href="#desafios" class="text-base font-semibold text-brand-navy">Por que capacitar</a>
       <a href="#sobre" class="text-base font-semibold text-brand-navy">Sobre a MEDIVA</a>
       <a href="#contato" class="btn-secondary w-full text-center mt-2">Fale Conosco</a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section id="inicio" class="relative pt-32 pb-0 md:pt-40 bg-gradient-to-b from-[#3E70B7] via-[#85B0E4] to-[#F1EAD3] overflow-hidden flex items-center min-h-[92vh]">
-    <div class="container-custom relative z-10 w-full grid lg:grid-cols-2 gap-8 items-center h-full">
+  <section id="inicio" class="relative pt-28 pb-0 md:pt-36 bg-gradient-to-b from-[#3E70B7] via-[#85B0E4] to-[#F1EAD3] overflow-hidden flex items-center min-h-[88vh]">
+    <div class="container-custom relative z-10 w-full grid lg:grid-cols-2 gap-10 items-center h-full">
 
       <!-- Text Content (Left) -->
-      <div class="max-w-2xl pb-16 lg:pb-24 pt-10 relative z-20">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-8 h-[2px] bg-white/60"></span>
-          <span class="hero-tag inline-block text-white/95 font-bold uppercase tracking-widest text-xs md:text-sm">Educar hoje. Transformar sempre.</span>
+      <div class="max-w-xl pb-16 lg:pb-24 pt-8 relative z-20">
+        <div class="hero-tag flex items-center gap-3 mb-6">
+          <span class="w-6 h-px bg-white/70"></span>
+          <span class="text-white/95 font-semibold uppercase tracking-[0.18em] text-xs">Educar hoje. Transformar sempre.</span>
         </div>
 
-        <h1 class="hero-title text-4xl md:text-5xl lg:text-[3.35rem] font-extrabold text-white leading-[1.18] mb-6 tracking-tight">
+        <h1 class="hero-title text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-white leading-[1.15] mb-6 tracking-tight">
           Conhecimento que transforma.<br/>
-          <span class="text-amber-200">Cuidado que alcança pessoas.</span>
+          <span class="text-amber-100">Cuidado que alcança pessoas.</span>
         </h1>
 
-        <p class="hero-subtitle text-lg md:text-xl text-white/95 mb-10 leading-relaxed max-w-xl">
+        <p class="hero-subtitle text-base md:text-lg text-white/90 mb-9 leading-relaxed max-w-lg font-normal">
           Capacitações práticas e baseadas em evidências para profissionais e equipes das áreas da Saúde e da Educação.
         </p>
 
         <!-- CTAs -->
-        <div class="hero-btn flex flex-wrap gap-4 items-center">
-          <a href="#capacitacoes" class="btn-primary text-sm md:text-base font-bold shadow-lg">
+        <div class="hero-btn flex flex-wrap gap-3.5 items-center">
+          <a href="#capacitacoes" class="btn-primary text-sm font-bold shadow-sm">
             Conheça nossas capacitações
             <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
-          <a href="#contato" class="inline-flex items-center justify-center px-6 py-4 rounded-lg font-bold text-white bg-white/15 backdrop-blur-md border border-white/40 hover:bg-white hover:text-brand-navy transition-all duration-300 text-sm md:text-base">
+          <a href="#contato" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-white bg-white/15 backdrop-blur-md border border-white/35 hover:bg-white hover:text-brand-navy transition-all duration-300 text-sm">
             Solicitar proposta
           </a>
         </div>
       </div>
 
       <!-- Image Content (Right) -->
-      <div class="hero-img relative flex justify-center lg:justify-center items-end h-full mt-auto pointer-events-none z-10">
-        <img src="/assets/mediva_hero_new.png" alt="Dra. Divina Maria Corrêa" class="w-auto h-[50vh] md:h-[65vh] lg:h-[85vh] object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.15)] origin-bottom pointer-events-auto" />
+      <div class="hero-img relative flex justify-center items-end h-full mt-auto pointer-events-none z-10">
+        <img src="/assets/mediva_hero_new.png" alt="Dra. Divina Maria Corrêa" class="w-auto h-[48vh] md:h-[62vh] lg:h-[80vh] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(15,23,42,0.14)] origin-bottom pointer-events-auto" />
       </div>
 
     </div>
 
-    <!-- Gradient Blend To Remove Hard Cut -->
-    <div class="absolute bottom-0 left-0 w-full h-24 md:h-32 bg-gradient-to-t from-brand-offwhite to-transparent pointer-events-none z-20"></div>
+    <!-- Smooth Transition Blend -->
+    <div class="absolute bottom-0 left-0 w-full h-24 md:h-28 bg-gradient-to-t from-brand-offwhite to-transparent pointer-events-none z-20"></div>
   </section>
 
   <!-- Quem Somos -->
   <section id="quem-somos" class="section-padding bg-brand-offwhite">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block text-brand-gold font-bold uppercase tracking-widest text-sm mb-4">Quem Somos</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy leading-tight mb-8">
-          Educação que transforma<br/><em class="font-light italic text-brand-gold">realidades</em>
+      <div class="max-w-3xl mx-auto text-center reveal-up">
+        <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-4">Quem Somos</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy leading-tight mb-7">
+          Educação que transforma <em class="font-normal italic text-brand-gold">realidades</em>
         </h2>
-        <div class="space-y-6 text-slate-600 text-lg leading-relaxed mb-12">
+        <div class="space-y-5 text-slate-600 text-base md:text-lg leading-relaxed mb-12">
           <p>
-            O <strong>Instituto MEDIVA</strong> é uma instituição brasileira dedicada à capacitação e ao desenvolvimento profissional. Desenvolvemos formações presenciais e híbridas para as áreas da Saúde e da Educação, unindo conhecimento científico, experiência profissional e aplicação prática.
+            O <strong class="text-brand-navy font-semibold">Instituto MEDIVA</strong> é uma instituição brasileira dedicada à capacitação e ao desenvolvimento profissional. Desenvolvemos formações presenciais e híbridas para as áreas da Saúde e da Educação, unindo conhecimento científico, experiência profissional e aplicação prática.
           </p>
           <p>
             Nossas capacitações são planejadas de acordo com as necessidades de cada instituição, buscando transformar conhecimento em práticas mais seguras, qualificadas e humanizadas.
           </p>
         </div>
-        <div class="glass-card p-8 md:p-10 rounded-2xl border border-white/60 bg-white/60 text-left flex flex-col md:flex-row gap-6 items-start shadow-sm mx-auto">
-          <div class="w-14 h-14 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-            <i data-lucide="target" class="w-7 h-7"></i>
+
+        <div class="glass-card p-7 md:p-9 rounded-2xl text-left flex flex-col sm:flex-row gap-5 items-start">
+          <div class="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
+            <i data-lucide="target" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-2xl font-bold text-brand-navy mb-3">Nossa Missão</h3>
-            <p class="text-slate-600 leading-relaxed text-lg">
+            <h3 class="text-lg font-bold text-brand-navy mb-2">Nossa Missão</h3>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base">
               Promover capacitação e desenvolvimento profissional por meio de formações práticas, científicas e humanizadas, contribuindo para o aprimoramento de profissionais, equipes e instituições.
             </p>
           </div>
@@ -149,53 +156,55 @@
   <!-- Por que capacitar -->
   <section id="desafios" class="section-padding bg-brand-white">
     <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <!-- Images -->
-        <div class="relative flex justify-center lg:justify-start">
-          <img src="/assets/mediva4.jpeg" alt="Profissional em momento de estudo" class="w-2/3 rounded-2xl shadow-xl relative z-10" />
-          <img src="/assets/mediva_terno.jpeg" alt="Equipe em capacitação profissional" class="w-1/2 rounded-2xl shadow-2xl absolute -bottom-12 -right-4 lg:-right-12 z-20 border-4 border-white" />
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-start reveal-up">
+          <img src="/assets/mediva4.jpeg" alt="Profissional em momento de estudo" class="w-3/4 rounded-2xl shadow-md relative z-10 object-cover" />
+          <img src="/assets/mediva_terno.jpeg" alt="Equipe em capacitação profissional" class="w-1/2 rounded-2xl shadow-lg absolute -bottom-8 -right-2 lg:-right-6 z-20 border-4 border-white object-cover" />
         </div>
+
         <!-- Content -->
-        <div class="lg:pl-12 mt-16 lg:mt-0">
+        <div class="lg:col-span-7 mt-10 lg:mt-0 reveal-up">
+          <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Diferenciais</span>
           <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-8 leading-tight">
-            Por que capacitar<br/><em class="font-light italic text-brand-gold">sua equipe com a MEDIVA?</em>
+            Por que capacitar <em class="font-normal italic text-brand-gold">sua equipe com a MEDIVA?</em>
           </h2>
-          <ul class="space-y-5">
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="book-open"></i>
+          <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Conteúdo atualizado e baseado em evidências.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Conteúdo atualizado e baseado em evidências.</p>
             </li>
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="sliders"></i>
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Capacitações voltadas à realidade de cada instituição.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Capacitações voltadas à realidade de cada instituição.</p>
             </li>
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="check-circle-2"></i>
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Metodologias práticas e aplicáveis ao cotidiano profissional.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Metodologias práticas e aplicáveis ao cotidiano profissional.</p>
             </li>
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="message-square"></i>
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Discussão de situações reais e resolução de problemas.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Discussão de situações reais e resolução de problemas.</p>
             </li>
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="file-text"></i>
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Materiais de apoio para fortalecer o aprendizado.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Materiais de apoio para fortalecer o aprendizado.</p>
             </li>
-            <li class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                <i data-lucide="users"></i>
+            <li class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 text-brand-gold mt-0.5">
+                <i data-lucide="users" class="w-4 h-4"></i>
               </div>
-              <p class="text-slate-600 mt-2 font-medium">Formação de equipes mais preparadas, seguras e integradas.</p>
+              <p class="text-slate-600 text-sm leading-relaxed font-medium">Formação de equipes mais preparadas, seguras e integradas.</p>
             </li>
           </ul>
         </div>
@@ -204,1016 +213,740 @@
   </section>
 
   <!-- Soluções Institucionais -->
-  <section id="solucoes" class="section-padding bg-brand-offwhite relative overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-      <div class="absolute -top-20 -left-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-[100px]"></div>
-      <div class="absolute top-40 -right-20 w-[30rem] h-[30rem] bg-blue-100 rounded-full blur-[120px]"></div>
-      <div class="absolute -bottom-40 left-1/3 w-[25rem] h-[25rem] bg-brand-gold/10 rounded-full blur-[100px]"></div>
-    </div>
-
-    <div class="container-custom relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="inline-block text-brand-gold font-bold uppercase tracking-widest text-sm mb-4">Como a MEDIVA contribui</span>
+  <section id="solucoes" class="section-padding bg-brand-offwhite">
+    <div class="container-custom">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Como a MEDIVA contribui</span>
         <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy leading-tight">
-          Formação e planejamento<br/><em class="font-light italic text-brand-gold">Próximos da sua realidade</em>
+          Formação e planejamento <em class="font-normal italic text-brand-gold">próximos da sua realidade</em>
         </h2>
       </div>
-      <div class="grid md:grid-cols-2 gap-8 relative z-20">
-        <div class="glass-card p-8 md:p-12 rounded-2xl border border-white/60 flex flex-col justify-between">
+
+      <div class="grid md:grid-cols-2 gap-6 stagger-grid">
+        <div class="minimal-card p-8 md:p-10 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-brand-navy/10 flex items-center justify-center text-brand-navy mb-6">
-              <i data-lucide="users-round" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-brand-navy mb-6">
+              <i data-lucide="users-round" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-2xl font-bold text-brand-navy mb-4">Capacitações presenciais e híbridas para equipes</h3>
-            <p class="text-slate-600 leading-relaxed mb-6">
+            <h3 class="text-xl font-bold text-brand-navy mb-3">Capacitações presenciais e híbridas para equipes</h3>
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-7">
               Formações presenciais e híbridas desenvolvidas de acordo com as necessidades da instituição, combinando atualização científica, atividades práticas, discussão de situações reais e materiais de apoio.
             </p>
           </div>
-          <a href="#capacitacoes" class="text-brand-gold font-bold flex items-center gap-2 hover:text-brand-navy transition-colors">
+          <a href="#capacitacoes" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-navy hover:text-brand-gold transition-colors">
             Conheça as duas áreas de atuação <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
         </div>
-        
-        <div class="glass-card p-8 md:p-12 rounded-2xl border border-white/60 flex flex-col justify-between">
+
+        <div class="minimal-card p-8 md:p-10 flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-brand-gold/20 flex items-center justify-center text-brand-gold mb-6">
-              <i data-lucide="building-2" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-brand-gold/15 flex items-center justify-center text-brand-gold mb-6">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-2xl font-bold text-brand-navy mb-4">Projetos institucionais em Saúde e Educação</h3>
-            <p class="text-slate-600 leading-relaxed mb-6">
+            <h3 class="text-xl font-bold text-brand-navy mb-3">Projetos institucionais em Saúde e Educação</h3>
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-7">
               Desenvolvimento de capacitações, programas e ações de desenvolvimento profissional para Secretarias de Saúde, hospitais, faculdades, Secretarias de Educação, escolas, instituições de ensino e outras organizações.
             </p>
           </div>
-          <a href="#contato" class="btn-primary inline-flex text-center justify-center text-sm py-3 px-6 w-full sm:w-auto">
-            Solicitar proposta institucional
-          </a>
+          <div>
+            <a href="#contato" class="btn-primary text-sm py-3 px-6">
+              Solicitar proposta institucional
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Âncoras para Navegação Direta -->
-  <div id="capacitacoes" class="pt-8 bg-brand-white"></div>
+  <div id="capacitacoes" class="bg-brand-white"></div>
   <div id="saude" class="-mt-20 pt-20"></div>
   <div id="educacao" class="-mt-20 pt-20"></div>
 
-  <!-- SEÇÃO PRINCIPAL DE CAPACITAÇÕES (HUB INTERATIVO COM JS) -->
-  <section id="capacitacoes-hub" class="section-padding bg-brand-white relative" aria-labelledby="capacitacoes-title">
+  <!-- SEÇÃO PRINCIPAL DE CAPACITAÇÕES -->
+  <section id="capacitacoes-hub" class="section-padding bg-brand-white" aria-labelledby="capacitacoes-title">
     <div class="container-custom">
-      
-      <!-- Cabeçalho da Seção -->
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/15 text-brand-navy border border-brand-gold/30 text-xs font-bold uppercase tracking-widest mb-4">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-gold"></i> Desenvolvimento Profissional Continuado
-        </span>
-        <h2 id="capacitacoes-title" class="text-3xl md:text-5xl font-extrabold text-brand-navy mb-4 leading-tight">
-          Nossas Capacitações <span class="text-brand-gold font-light italic">e Programas</span>
+
+      <!-- Cabeçalho -->
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
+        <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Desenvolvimento Profissional</span>
+        <h2 id="capacitacoes-title" class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4 leading-tight">
+          Nossas Capacitações <em class="font-normal italic text-brand-gold">e Programas</em>
         </h2>
-        <p class="text-slate-600 text-base md:text-lg leading-relaxed">
-          Formações presenciais e híbridas estruturadas com rigor científico e aplicabilidade imediata para fortalecer a atuação de equipes em todo o Brasil.
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+          Formações presenciais e híbridas estruturadas com rigor científico e aplicabilidade imediata para equipes em todo o Brasil.
         </p>
       </div>
 
-      <!-- Barra Interativa de Controle (Tabs + Busca + Alternador de Modo) -->
-      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 md:p-6 mb-10 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          
-          <!-- Filtros de Categoria (Tabs) -->
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar por área">
-            <button type="button" data-filter-tab="saude" role="tab" aria-selected="true" class="px-5 py-2.5 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 flex items-center gap-2 bg-brand-navy text-white shadow-md">
-              <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-400"></i>
-              <span>Saúde</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-white/20 font-bold">6</span>
-            </button>
-            
-            <button type="button" data-filter-tab="educacao" role="tab" aria-selected="false" class="px-5 py-2.5 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 flex items-center gap-2 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-              <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-gold"></i>
-              <span>Educação</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-600 font-bold">6</span>
-            </button>
-            
-            <button type="button" data-filter-tab="todas" role="tab" aria-selected="false" class="px-5 py-2.5 rounded-xl font-bold text-xs md:text-sm transition-all duration-300 flex items-center gap-2 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
-              <i data-lucide="layers" class="w-4 h-4 text-slate-500"></i>
-              <span>Todas</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-600 font-bold">12</span>
+      <!-- Barra de Controle Minimalista -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-100">
+        <!-- Tabs -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100/80 w-fit" role="tablist" aria-label="Filtrar por área">
+          <button type="button" data-filter-tab="saude" role="tab" aria-selected="true" class="px-4 py-2 rounded-lg font-semibold text-xs md:text-sm transition-all duration-200 flex items-center gap-2 bg-brand-navy text-white">
+            <span>Saúde</span>
+            <span class="text-[11px] opacity-75">6</span>
+          </button>
+          <button type="button" data-filter-tab="educacao" role="tab" aria-selected="false" class="px-4 py-2 rounded-lg font-semibold text-xs md:text-sm transition-all duration-200 flex items-center gap-2 bg-transparent text-slate-600 hover:text-brand-navy">
+            <span>Educação</span>
+            <span class="text-[11px] opacity-75">6</span>
+          </button>
+          <button type="button" data-filter-tab="todas" role="tab" aria-selected="false" class="px-4 py-2 rounded-lg font-semibold text-xs md:text-sm transition-all duration-200 flex items-center gap-2 bg-transparent text-slate-600 hover:text-brand-navy">
+            <span>Todas</span>
+            <span class="text-[11px] opacity-75">12</span>
+          </button>
+        </div>
+
+        <!-- Busca & Visualização -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-grow sm:flex-grow-0 sm:w-60">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="capacitacoes-search" type="text" placeholder="Buscar programa..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs md:text-sm bg-slate-50 border border-slate-200/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all" />
+            <button id="capacitacoes-search-clear" type="button" aria-label="Limpar busca" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
-          <!-- Busca Rápida & Modos de Visualização -->
-          <div class="flex flex-wrap items-center gap-3">
-            
-            <!-- Campo de Busca -->
-            <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="capacitacoes-search" type="text" placeholder="Buscar por tema..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs md:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-gold/50 focus:border-brand-gold transition-all" />
-              <button id="capacitacoes-search-clear" type="button" aria-label="Limpar busca" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-
-            <!-- Alternador de Modo (Carrossel vs Grade) -->
-            <div class="flex items-center rounded-xl bg-white border border-slate-200 p-1 shadow-xs">
-              <button id="view-mode-carousel" type="button" aria-label="Modo Carrossel" title="Visualizar em carrossel" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-brand-navy text-white">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                <span class="hidden sm:inline">Carrossel</span>
-              </button>
-              <button id="view-mode-grid" type="button" aria-label="Modo Grade" title="Visualizar em grade" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-white text-slate-600 hover:text-brand-navy">
-                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                <span class="hidden sm:inline">Grade</span>
-              </button>
-            </div>
-
-            <!-- Contador de Resultados -->
-            <span id="capacitacoes-count" class="text-xs font-semibold text-slate-500 whitespace-nowrap hidden sm:inline">
-              6 capacitações
-            </span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100/80 p-1">
+            <button id="view-mode-grid" type="button" aria-label="Modo Grade" title="Visualizar em grade" class="p-1.5 rounded-lg transition-all bg-brand-navy text-white">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            </button>
+            <button id="view-mode-carousel" type="button" aria-label="Modo Carrossel" title="Visualizar em carrossel" class="p-1.5 rounded-lg transition-all text-slate-500 hover:text-brand-navy">
+              <i data-lucide="gallery-horizontal" class="w-4 h-4"></i>
+            </button>
           </div>
 
+          <span id="capacitacoes-count" class="text-xs font-medium text-slate-400 whitespace-nowrap hidden sm:inline">
+            6 programas
+          </span>
         </div>
       </div>
 
-      <!-- Container dos Cards (Interativo via JS: Grade ou Carrossel) -->
+      <!-- Container dos Cards -->
       <div id="capacitacoes-cards" class="transition-all duration-300">
 
-        <!-- CARD 1: Atenção Primária e Saúde da Família (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 1: Atenção Primária e Saúde da Família -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="heart-pulse" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Atenção Primária e Saúde da Família
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Organização do cuidado, raciocínio clínico, prevenção e coordenação na Atenção Primária à Saúde.
             </p>
 
-            <!-- Tópicos Principais (Expansível via JS) -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Acolhimento, demanda espontânea e sinais de gravidade</li>
-                <li>• Abordagem das queixas e condições mais frequentes</li>
-                <li>• Uso racional de exames e medicamentos</li>
-                <li>• Abordagem familiar: genograma, ecomapa e plano de cuidado</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Acolhimento, demanda espontânea e sinais de gravidade</li>
+                <li>Abordagem das queixas e condições mais frequentes</li>
+                <li>Uso racional de exames e medicamentos</li>
+                <li>Abordagem familiar: genograma, ecomapa e plano de cuidado</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Atenção Primária à Saúde</li>
-                <li>Checklists de rastreamento e acompanhamento</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, checklists e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/atencao-primaria.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/atencao-primaria.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 2: Urgências e Emergências na APS (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 2: Urgências e Emergências na APS -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="ambulance" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="ambulance" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Urgências e Emergências na APS
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Reconhecimento de gravidade, estabilização inicial e encaminhamento seguro das principais urgências na Atenção Primária.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Reconhecimento rápido de sinais de gravidade</li>
-                <li>• Estabilização inicial e suporte ventilatório</li>
-                <li>• Anafilaxia, dor torácica, crise hipertensiva e convulsões</li>
-                <li>• Organização e checklist do carrinho de emergência</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Reconhecimento rápido de sinais de gravidade</li>
+                <li>Estabilização inicial e suporte ventilatório</li>
+                <li>Anafilaxia, dor torácica, crise hipertensiva e convulsões</li>
+                <li>Organização e checklist do carrinho de emergência</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Manual MEDIVA de Urgências na APS</li>
-                <li>Algoritmos e fluxos de atendimento inicial</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Manual MEDIVA, fluxogramas e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/urgencias.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/urgencias.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 3: Doenças Crônicas na Prática Clínica (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 3: Doenças Crônicas na Prática Clínica -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="stethoscope" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="stethoscope" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Doenças Crônicas na Prática Clínica
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Manejo longitudinal, metas terapêuticas e acompanhamento das condições crônicas mais frequentes na Atenção Primária.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Estratificação de risco cardiovascular e renal</li>
-                <li>• Metas individualizadas e insulinoterapia na prática</li>
-                <li>• Estratégias para adesão terapêutica contínua</li>
-                <li>• Prevenção de complicações e organização do cuidado</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Estratificação de risco cardiovascular e renal</li>
+                <li>Metas individualizadas e insulinoterapia na prática</li>
+                <li>Estratégias para adesão terapêutica contínua</li>
+                <li>Prevenção de complicações e organização do cuidado</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Doenças Crônicas</li>
-                <li>Fluxos de acompanhamento e insulinoterapia</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, fluxos clínicos e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/doencas-cronicas.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/doencas-cronicas.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 4: Saúde Mental na APS (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 4: Saúde Mental na APS -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="brain" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="brain" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Saúde Mental na APS
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Avaliação inicial, manejo das condições frequentes, psicofarmacologia prática e reconhecimento de situações de maior risco.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Diagnóstico e manejo de ansiedade, depressão e insônia</li>
-                <li>• Reconhecimento de risco e manejo de ideação suicida</li>
-                <li>• Psicofarmacologia prática e racional</li>
-                <li>• Articulação com a RAPS e apoio matricial</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Diagnóstico e manejo de ansiedade, depressão e insônia</li>
+                <li>Reconhecimento de risco e manejo de ideação suicida</li>
+                <li>Psicofarmacologia prática e racional</li>
+                <li>Articulação com a RAPS e apoio matricial</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Saúde Mental na APS</li>
-                <li>Roteiros de avaliação e psicofarmacologia</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, roteiros e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/saude-mental.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/saude-mental.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 5: Saúde da Mulher e da Criança (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 5: Saúde da Mulher e da Criança -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="baby" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="baby" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Saúde da Mulher e da Criança
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Cuidado integral na APS, do planejamento reprodutivo e pré-natal à puericultura e condições infantis frequentes.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Pré-natal qualificado e identificação de sinais de alerta</li>
-                <li>• Puericultura e marcos fundamentais do desenvolvimento</li>
-                <li>• Planejamento reprodutivo e rastreamento de neoplasias</li>
-                <li>• Abordagem resolutiva de queixas pediátricas frequentes</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Pré-natal qualificado e identificação de sinais de alerta</li>
+                <li>Puericultura e marcos fundamentais do desenvolvimento</li>
+                <li>Planejamento reprodutivo e rastreamento de neoplasias</li>
+                <li>Abordagem resolutiva de queixas pediátricas frequentes</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Saúde da Mulher e da Criança</li>
-                <li>Checklists de pré-natal e puericultura</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, checklists e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/mulher-crianca.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/mulher-crianca.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 6: TEA, TDAH e TOD no Desenvolvimento Infantil (Saúde) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="saude">
+        <!-- CARD 6: TEA, TDAH e TOD no Desenvolvimento Infantil -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="saude">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                Área da Saúde
-              </span>
+              <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Saúde</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-blue-800 transition-colors">
-              TEA, TDAH e TOD no Desenv. Infantil
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
+              TEA, TDAH e TOD no Desenvolvimento Infantil
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Vigilância do desenvolvimento, rastreamento clínico, diagnóstico diferencial e organização do cuidado na APS.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Vigilância dos marcos do neurodesenvolvimento infantil</li>
-                <li>• Aplicação do M-CHAT-R/F e instrumentos de rastreio</li>
-                <li>• Diagnóstico diferencial e comorbidades comportamentais</li>
-                <li>• Articulação intersetorial entre saúde, escola e família</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Vigilância dos marcos do neurodesenvolvimento infantil</li>
+                <li>Aplicação do M-CHAT-R/F e instrumentos de rastreio</li>
+                <li>Diagnóstico diferencial e comorbidades comportamentais</li>
+                <li>Articulação intersetorial entre saúde, escola e família</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Neurodesenvolvimento na APS</li>
-                <li>Checklists de rastreamento e fluxos de rede</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, fluxos e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/tea-tdah.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/tea-tdah.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 7: Primeiros Socorros no Ambiente Escolar (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 7: Primeiros Socorros no Ambiente Escolar -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Primeiros Socorros no Ambiente Escolar
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Reconhecimento rápido e resposta inicial segura às principais urgências e acidentes no ambiente escolar.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Obstrução de vias aéreas e manobra de desengasgo (Heimlich)</li>
-                <li>• Convulsões, quedas, traumatismo craniano e sangramentos</li>
-                <li>• Identificação de parada cardiorrespiratória e acionamento (192)</li>
-                <li>• Rotinas preventivas e montagem do kit de primeiros socorros</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Obstrução de vias aéreas e manobra de desengasgo</li>
+                <li>Convulsões, quedas, traumatismo craniano e sangramentos</li>
+                <li>Identificação de parada cardiorrespiratória e acionamento (192)</li>
+                <li>Rotinas preventivas e montagem do kit de primeiros socorros</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Primeiros Socorros na Escola</li>
-                <li>Fluxos de ação e checklists de emergência</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, checklists e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/primeiros-socorros-escolar.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/primeiros-socorros-escolar.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 8: TEA e TDAH no Ambiente Escolar (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 8: TEA e TDAH no Ambiente Escolar -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="smile" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="smile" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               TEA e TDAH no Ambiente Escolar
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Sinais de alerta, acolhimento, estratégias de apoio e articulação entre escola, família e rede de cuidado.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Compreensão do funcionamento neurológico no TEA e TDAH</li>
-                <li>• Adaptações ambientais, rotinas estruturadas e pistas visuais</li>
-                <li>• Manejo de desregulação sensorial e comportamental</li>
-                <li>• Parceria colaborativa com família, AEE e equipe de saúde</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Compreensão do funcionamento neurológico no TEA e TDAH</li>
+                <li>Adaptações ambientais, rotinas estruturadas e pistas visuais</li>
+                <li>Manejo de desregulação sensorial e comportamental</li>
+                <li>Parceria colaborativa com família, AEE e equipe de saúde</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de TEA e TDAH na Escola</li>
-                <li>Checklist de observação funcional em sala de aula</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, checklist e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/tea-tdah-escolar.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/tea-tdah-escolar.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 9: Saúde Mental no Ambiente Escolar (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 9: Saúde Mental no Ambiente Escolar -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Saúde Mental no Ambiente Escolar
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Reconhecimento de sinais de sofrimento emocional, acolhimento inicial qualificado e encaminhamento responsável.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Identificação de sinais de ansiedade, depressão e retraimento</li>
-                <li>• Escuta ativa e acolhimento seguro no espaço escolar</li>
-                <li>• Condutas diante de automutilação ou ideação suicida</li>
-                <li>• Fluxos de proteção com Conselho Tutelar, CAPSij e rede</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Identificação de sinais de ansiedade, depressão e retraimento</li>
+                <li>Escuta ativa e acolhimento seguro no espaço escolar</li>
+                <li>Condutas diante de automutilação ou ideação suicida</li>
+                <li>Fluxos de proteção com Conselho Tutelar, CAPSij e rede</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Saúde Mental na Escola</li>
-                <li>Roteiro de acolhimento e escuta qualificada</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, roteiro e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/saude-mental-escolar.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/saude-mental-escolar.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 10: Inclusão Escolar e Neurodiversidade (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 10: Inclusão Escolar e Neurodiversidade -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="users-2" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="users-2" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Inclusão Escolar e Neurodiversidade
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Estratégias para ampliar participação, aprendizagem, acessibilidade e acolhimento das diferenças na escola.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Princípios práticos da educação inclusiva e acessibilidade</li>
-                <li>• Identificação de barreiras arquitetônicas e pedagógicas</li>
-                <li>• Adaptação curricular e Plano de Desenvolvimento Individual (PDI)</li>
-                <li>• Alinhamento entre professor regente, mediadores e AEE</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Princípios práticos da educação inclusiva e acessibilidade</li>
+                <li>Identificação de barreiras arquitetônicas e pedagógicas</li>
+                <li>Adaptação curricular e Plano de Desenvolvimento Individual</li>
+                <li>Alinhamento entre professor regente, mediadores e AEE</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Inclusão e Neurodiversidade</li>
-                <li>Checklist de barreiras e ferramentas de PDI</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, ferramentas PDI e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/inclusao-neurodiversidade.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/inclusao-neurodiversidade.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 11: Bullying, Violência e Cultura de Paz (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 11: Bullying, Violência e Cultura de Paz -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Bullying, Violência e Cultura de Paz
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
-              Identificação de violência, prevenção de bullying/cyberbullying e fortalecimento do clima escolar seguro.
+              Identificação de violência, prevenção de bullying e cyberbullying e fortalecimento do clima escolar seguro.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Distinção entre conflito interpessoal e práticas de bullying</li>
-                <li>• Identificação de sinais velados e prevenção do cyberbullying</li>
-                <li>• Protocolos institucionais de mediação e intervenção</li>
-                <li>• Metodologias de práticas restaurativas e cultura de paz</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Distinção entre conflito interpessoal e práticas de bullying</li>
+                <li>Identificação de sinais velados e prevenção do cyberbullying</li>
+                <li>Protocolos institucionais de mediação e intervenção</li>
+                <li>Metodologias de práticas restaurativas e cultura de paz</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Prevenção ao Bullying</li>
-                <li>Roteiros de registro e estratégias restaurativas</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, roteiros e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/bullying-cultura-paz.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/bullying-cultura-paz.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
-        <!-- CARD 12: Saúde e Bem-Estar do Educador (Educação) -->
-        <div class="capacitacao-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200/80 p-7 flex flex-col justify-between group" data-category="educacao">
+        <!-- CARD 12: Saúde e Bem-Estar do Educador -->
+        <article class="capacitacao-card minimal-card p-6 flex flex-col justify-between group" data-category="educacao">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <i data-lucide="coffee" class="w-6 h-6"></i>
+              <div class="w-10 h-10 rounded-xl bg-slate-50 text-brand-navy flex items-center justify-center group-hover:bg-brand-gold/15 group-hover:text-brand-gold transition-colors">
+                <i data-lucide="coffee" class="w-5 h-5"></i>
               </div>
-              <span class="text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                Área da Educação
-              </span>
+              <span class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">Educação</span>
             </div>
-            
-            <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-amber-800 transition-colors">
+
+            <h3 class="text-lg font-bold text-brand-navy mb-2 leading-snug">
               Saúde e Bem-Estar do Educador
             </h3>
             <p class="text-slate-600 text-sm leading-relaxed mb-4">
               Promoção da saúde, manejo do estresse ocupacional, autocuidado e prevenção do esgotamento profissional.
             </p>
 
-            <!-- Tópicos Principais -->
-            <button type="button" class="btn-toggle-topics flex items-center justify-between w-full py-2 px-3 my-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-xs font-semibold text-brand-navy transition-colors">
-              <span class="topics-label">Ver tópicos principais</span>
-              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 text-brand-gold transition-transform duration-300"></i>
+            <button type="button" aria-expanded="false" class="btn-toggle-topics inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy/80 hover:text-brand-gold transition-colors mb-3">
+              <span class="topics-label">Ver tópicos</span>
+              <i data-lucide="chevron-down" class="topics-toggle-icon w-3.5 h-3.5 transition-transform duration-200"></i>
             </button>
-            <div class="card-topics-content hidden overflow-hidden pt-2 pb-3">
-              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l-2 border-brand-gold">
-                <li>• Reconhecimento precoce de sobrecarga física e emocional</li>
-                <li>• Prevenção da Síndrome de Burnout no magistério</li>
-                <li>• Práticas integrativas de regulação do estresse e rotina</li>
-                <li>• Construção de redes de apoio e acolhimento na equipe</li>
+            <div class="card-topics-content hidden overflow-hidden pb-3">
+              <ul class="text-xs text-slate-600 space-y-1.5 pl-3 border-l border-brand-gold/60">
+                <li>Reconhecimento precoce de sobrecarga física e emocional</li>
+                <li>Prevenção da Síndrome de Burnout no magistério</li>
+                <li>Práticas integrativas de regulação do estresse e rotina</li>
+                <li>Construção de redes de apoio e acolhimento na equipe</li>
               </ul>
             </div>
 
-            <!-- Carga Horária -->
-            <div class="mb-4 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Carga Horária</span>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-500 mb-5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>4h · 8h · 12h · 16h <span class="text-slate-400">(sob medida)</span></span>
               </div>
-              <div class="flex flex-wrap gap-1.5 mb-1.5">
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">4h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">8h</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">12h</span>
-                <span class="text-xs font-bold bg-brand-navy text-white px-2.5 py-1 rounded-md">16h</span>
-              </div>
-              <span class="text-[10px] text-slate-400 block">Definida conforme as necessidades da instituição.</span>
-            </div>
-
-            <!-- Materiais de apoio & Certificado -->
-            <div class="mb-5">
-              <div class="flex items-center gap-1.5 mb-2">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold"></i>
-                <span class="text-[11px] uppercase font-bold text-slate-400 tracking-wider">Materiais & Certificação</span>
-              </div>
-              <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc marker:text-brand-gold">
-                <li>Guia MEDIVA de Saúde e Bem-Estar do Educador</li>
-                <li>Plano prático de autocuidado e rotinas saudáveis</li>
-              </ul>
-              <div class="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md w-fit">
-                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificado MEDIVA
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-brand-gold flex-shrink-0"></i>
+                <span>Guia MEDIVA, plano de autocuidado e Certificado MEDIVA</span>
               </div>
             </div>
           </div>
 
-          <a href="/programas/bem-estar-educador.html" class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 bg-brand-navy text-white rounded-xl font-bold hover:bg-brand-gold transition-colors text-xs uppercase tracking-wider shadow-sm">
-            Saiba Mais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <a href="/programas/bem-estar-educador.html" class="inline-flex w-full justify-between items-center px-4 py-2.5 rounded-xl bg-slate-50 text-brand-navy font-semibold text-xs hover:bg-brand-navy hover:text-white transition-colors">
+            <span>Saiba mais</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
-        </div>
+        </article>
 
       </div>
 
-      <!-- Estado Vazio (Sem resultados de busca) -->
-      <div id="capacitacoes-empty" class="hidden flex-col items-center justify-center p-12 bg-slate-50 border border-slate-200 rounded-3xl text-center my-6">
-        <div class="w-16 h-16 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold mb-4">
-          <i data-lucide="search-x" class="w-8 h-8"></i>
+      <!-- Estado Vazio -->
+      <div id="capacitacoes-empty" class="hidden flex-col items-center justify-center p-12 bg-slate-50 border border-slate-100 rounded-2xl text-center my-6">
+        <div class="w-12 h-12 rounded-full bg-brand-gold/15 flex items-center justify-center text-brand-gold mb-4">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
         </div>
-        <h4 class="text-xl font-bold text-brand-navy mb-2">Nenhuma capacitação encontrada</h4>
+        <h4 class="text-lg font-bold text-brand-navy mb-2">Nenhuma capacitação encontrada</h4>
         <p class="text-slate-600 text-sm max-w-md mb-6 leading-relaxed">
-          Não encontramos resultados para o termo digitado. Tente buscar por outros temas ou explore todas as capacitações.
+          Não encontramos resultados para o termo digitado. Tente buscar por outros temas ou explore todos os programas.
         </p>
-        <button id="capacitacoes-empty-reset" type="button" class="btn-secondary text-xs px-6 py-2.5">
+        <button id="capacitacoes-empty-reset" type="button" class="btn-secondary text-xs px-5 py-2.5">
           Ver todas as 12 capacitações
         </button>
       </div>
 
-      <!-- Controles de Navegação do Carrossel (Visíveis no modo Carrossel) -->
-      <div id="carousel-controls" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
-        <!-- Contador -->
-        <div class="flex items-center gap-2 text-xs font-bold text-brand-navy">
-          <span class="text-slate-400">Programa</span>
-          <span id="carousel-current" class="text-brand-gold text-sm font-extrabold">01</span>
-          <span class="text-slate-300">/</span>
-          <span id="carousel-total" class="text-slate-500">06</span>
+      <!-- Controles de Carrossel -->
+      <div id="carousel-controls" class="mt-8 flex items-center justify-between gap-4 pt-4 border-t border-slate-100">
+        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-400 tabular-nums">
+          <span id="carousel-current" class="text-brand-navy font-bold">01</span>
+          <span>/</span>
+          <span id="carousel-total">06</span>
         </div>
 
-        <!-- Indicador de Pontos (Dots) -->
         <div id="carousel-dots" class="flex items-center gap-1.5" role="tablist" aria-label="Navegação do carrossel"></div>
 
-        <!-- Botões Anterior / Próximo -->
         <div class="flex items-center gap-2">
-          <button id="carousel-prev" type="button" aria-label="Capacitação anterior" class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-navy flex items-center justify-center hover:bg-brand-navy hover:text-white transition-all shadow-xs active:scale-95">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          <button id="carousel-prev" type="button" aria-label="Capacitação anterior" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-brand-navy flex items-center justify-center hover:bg-brand-navy hover:text-white transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <button id="carousel-next" type="button" aria-label="Próxima capacitação" class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-navy flex items-center justify-center hover:bg-brand-navy hover:text-white transition-all shadow-xs active:scale-95">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          <button id="carousel-next" type="button" aria-label="Próxima capacitação" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-brand-navy flex items-center justify-center hover:bg-brand-navy hover:text-white transition-colors">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Call to Action Inferior -->
-      <div class="mt-14 p-8 md:p-10 rounded-3xl bg-gradient-to-r from-brand-navy to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-white/10">
+      <!-- CTA Institucional -->
+      <div class="mt-14 p-8 md:p-10 rounded-2xl bg-brand-navy text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <span class="text-brand-gold uppercase text-xs font-bold tracking-widest block mb-1">Personalização Institucional</span>
-          <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Precisa de uma proposta sob medida?</h3>
-          <p class="text-slate-300 text-sm max-w-xl">
+          <span class="text-brand-gold uppercase text-[11px] font-bold tracking-[0.2em] block mb-2">Personalização Institucional</span>
+          <h3 class="text-xl md:text-2xl font-bold text-white mb-2">Precisa de uma proposta sob medida?</h3>
+          <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
             Adequamos ementas, cargas horárias e cronogramas para Secretarias de Saúde, Secretarias de Educação, hospitais, faculdades e escolas.
           </p>
         </div>
-        <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Gostaria%20de%20uma%20proposta%20personalizada%20de%20capacita%C3%A7%C3%A3o%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" class="btn-primary flex-shrink-0 text-sm py-3.5 px-7">
-          Solicitar Proposta no WhatsApp
+        <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Gostaria%20de%20uma%20proposta%20personalizada%20de%20capacita%C3%A7%C3%A3o%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn-primary flex-shrink-0 text-sm py-3 px-6">
+          Solicitar proposta
           <i data-lucide="message-circle" class="w-4 h-4"></i>
         </a>
       </div>
@@ -1221,25 +954,110 @@
     </div>
   </section>
 
+  <!-- LANÇAMENTO MEDIVA: MANUAL SOAP NA ATENÇÃO PRIMÁRIA (KIWIFY) -->
+  <section id="apostila" class="section-padding bg-brand-offwhite border-y border-slate-200/60" aria-labelledby="apostila-title">
+    <div class="container-custom">
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-[0_8px_40px_-16px_rgba(15,23,42,0.08)] overflow-hidden reveal-up">
+        <div class="grid lg:grid-cols-12 items-center">
+
+          <!-- Imagem Oficial do Manual -->
+          <div class="lg:col-span-5 bg-[#091b2b] p-6 sm:p-8 flex items-center justify-center h-full">
+            <a href="https://pay.kiwify.com.br/vjmqoqd" target="_blank" rel="noopener noreferrer" class="group block w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 ease-out hover:-translate-y-1">
+              <img src="/assets/manual-soap-mediva.jpg" alt="Manual SOAP na Atenção Primária — Lançamento MEDIVA por Dra. Divina Maria Corrêa" class="w-full h-auto object-cover" />
+            </a>
+          </div>
+
+          <!-- Conteúdo e Link Direto Kiwify -->
+          <div class="lg:col-span-7 p-8 md:p-12 lg:p-14">
+            <div class="inline-flex items-center gap-2 text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-4">
+              <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+              Lançamento MEDIVA · Material Digital
+            </div>
+
+            <h2 id="apostila-title" class="text-3xl md:text-4xl font-extrabold text-brand-navy leading-tight mb-3">
+              Manual SOAP <em class="font-normal italic text-brand-gold">na Atenção Primária</em>
+            </h2>
+
+            <p class="text-slate-600 text-base leading-relaxed mb-8 max-w-xl">
+              Guia prático de documentação clínica na rotina da UBS, elaborado pela <strong class="text-brand-navy font-semibold">Dra. Divina Maria Corrêa</strong> para dar mais agilidade, clareza e segurança técnica aos seus registros na APS.
+            </p>
+
+            <!-- Destaques da Apostila -->
+            <div class="grid sm:grid-cols-2 gap-4 mb-9">
+              <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50/90 border border-slate-100">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-sm font-bold text-brand-navy">31 modelos de SOAP</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Campos prontos para copiar e adaptar</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50/90 border border-slate-100">
+                <i data-lucide="book-open-text" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-sm font-bold text-brand-navy">75 páginas em PDF</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Com sumário clicável para consulta rápida</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50/90 border border-slate-100">
+                <i data-lucide="list-checks" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-sm font-bold text-brand-navy">CID-10 e CIAP-2</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Códigos por tema e critérios de escolha</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50/90 border border-slate-100">
+                <i data-lucide="clipboard-check" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="text-sm font-bold text-brand-navy">Condutas e justificativas</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Exemplos aplicados à prática da APS</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Valor e Botão Direto para a Página de Vendas -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t border-slate-100">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">Investimento</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-brand-navy">R$ 67,00</span>
+                  <span class="text-xs font-medium text-slate-500">à vista · via Kiwify</span>
+                </div>
+              </div>
+
+              <a href="https://pay.kiwify.com.br/vjmqoqd" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm px-7 py-4 shadow-sm">
+                <span>Adquirir Manual SOAP</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Sobre a MEDIVA / Dra. Divina -->
   <section id="sobre" class="section-padding bg-brand-white">
     <div class="container-custom">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5 relative flex justify-center">
-          <div class="relative w-full max-w-md">
-            <div class="absolute inset-0 bg-brand-gold/15 rounded-3xl transform rotate-3"></div>
-            <img src="/assets/divina.jpeg" onerror="this.onerror=null;this.src='/assets/mediva4.jpeg'" alt="Dra. Divina Maria Corrêa" class="relative z-10 w-full rounded-3xl shadow-xl object-cover aspect-[4/5] border border-white/60" />
+        <div class="lg:col-span-5 flex justify-center reveal-up">
+          <div class="w-full max-w-sm">
+            <img src="/assets/divina.jpeg" onerror="this.onerror=null;this.src='/assets/mediva4.jpeg'" alt="Dra. Divina Maria Corrêa" class="w-full rounded-2xl shadow-md object-cover aspect-[4/5]" />
           </div>
         </div>
-        <div class="lg:col-span-7">
-          <span class="inline-block text-brand-gold font-bold uppercase tracking-widest text-sm mb-4">Liderança e Coordenação Científica</span>
-          <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy mb-4 leading-tight">
-            Conheça a Dra.<br/><em class="font-light italic text-brand-gold">Divina Maria Corrêa</em>
+
+        <div class="lg:col-span-7 reveal-up">
+          <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Coordenação Científica</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4 leading-tight">
+            Conheça a Dra. <em class="font-normal italic text-brand-gold">Divina Maria Corrêa</em>
           </h2>
-          <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-brand-navy text-xs font-bold uppercase tracking-wider mb-6">
+          <p class="inline-flex items-center gap-2 text-brand-navy/80 text-xs font-bold uppercase tracking-wider mb-6">
             <i data-lucide="user-check" class="w-4 h-4 text-brand-gold"></i> Médica · CRM-TO 9439
           </p>
-          <div class="space-y-4 text-slate-600 leading-relaxed text-lg">
+          <div class="space-y-4 text-slate-600 leading-relaxed text-base md:text-lg">
             <p>
               Médica, pedagoga, mestre em Educação e professora universitária, Dra. Divina Maria Corrêa reúne experiência em Atenção Primária à Saúde, docência e capacitação profissional.
             </p>
@@ -1247,7 +1065,7 @@
               À frente do Instituto MEDIVA, integra conhecimentos das áreas da Saúde e da Educação na construção de capacitações práticas e alinhadas à realidade das equipes e instituições.
             </p>
           </div>
-          <p class="mt-8 font-heading font-bold text-xl text-brand-navy italic">
+          <p class="mt-8 font-heading font-semibold text-lg text-brand-navy italic">
             "Educar hoje. Transformar sempre."
           </p>
         </div>
@@ -1257,47 +1075,51 @@
 
   <!-- Dúvidas Frequentes -->
   <section class="section-padding bg-brand-offwhite">
-    <div class="container-custom max-w-4xl">
-      <div class="text-center mb-16">
-        <span class="inline-block text-brand-gold font-bold uppercase tracking-widest text-sm mb-4">Para saber mais</span>
+    <div class="container-custom max-w-3xl">
+      <div class="text-center mb-12 reveal-up">
+        <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Para saber mais</span>
         <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy leading-tight">
-          Dúvidas<br/><em class="font-light italic text-brand-gold">frequentes</em>
+          Dúvidas <em class="font-normal italic text-brand-gold">frequentes</em>
         </h2>
       </div>
-      <div class="space-y-4">
+
+      <div class="space-y-3 reveal-up">
         <details class="group glass-card p-6 rounded-2xl cursor-pointer">
-          <summary class="flex justify-between items-center font-bold text-lg text-brand-navy list-none">
-            As capacitações podem acontecer presencialmente na nossa instituição?
-            <span class="transition group-open:rotate-45 text-brand-gold text-2xl">+</span>
+          <summary class="flex justify-between items-center gap-4 font-semibold text-base text-brand-navy list-none">
+            <span>As capacitações podem acontecer presencialmente na nossa instituição?</span>
+            <span class="transition-transform duration-200 group-open:rotate-45 text-brand-gold text-xl leading-none">+</span>
           </summary>
-          <p class="text-slate-600 mt-4 leading-relaxed">
+          <p class="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
             Sim. A MEDIVA realiza formações presenciais diretamente na instituição, em turmas exclusivas, ou em formato híbrido (com etapa prática presencial quando o conteúdo exigir). O formato e a logística são planejados na proposta.
           </p>
         </details>
+
         <details class="group glass-card p-6 rounded-2xl cursor-pointer">
-          <summary class="flex justify-between items-center font-bold text-lg text-brand-navy list-none">
-            A ementa e a carga horária podem ser adaptadas às nossas necessidades?
-            <span class="transition group-open:rotate-45 text-brand-gold text-2xl">+</span>
+          <summary class="flex justify-between items-center gap-4 font-semibold text-base text-brand-navy list-none">
+            <span>A ementa e a carga horária podem ser adaptadas às nossas necessidades?</span>
+            <span class="transition-transform duration-200 group-open:rotate-45 text-brand-gold text-xl leading-none">+</span>
           </summary>
-          <p class="text-slate-600 mt-4 leading-relaxed">
+          <p class="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
             Com certeza. Nossos programas possuem opções de carga horária flexível (4h, 8h, 12h ou 16h) e os módulos são selecionados de acordo com as prioridades da instituição, o perfil dos profissionais e a realidade local.
           </p>
         </details>
+
         <details class="group glass-card p-6 rounded-2xl cursor-pointer">
-          <summary class="flex justify-between items-center font-bold text-lg text-brand-navy list-none">
-            Como funciona a solicitação de proposta institucional?
-            <span class="transition group-open:rotate-45 text-brand-gold text-2xl">+</span>
+          <summary class="flex justify-between items-center gap-4 font-semibold text-base text-brand-navy list-none">
+            <span>Como funciona a solicitação de proposta institucional?</span>
+            <span class="transition-transform duration-200 group-open:rotate-45 text-brand-gold text-xl leading-none">+</span>
           </summary>
-          <p class="text-slate-600 mt-4 leading-relaxed">
-            O primeiro passo é entrar em contato pelo formulário ou WhatsApp informando as demandas da sua equipe. A MEDIVA elabora uma proposta institucional detalhada com ementa personalizada, metodologia, carga horária e formato sugerido.
+          <p class="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
+            O primeiro passo é entrar em contato pelo WhatsApp ou e-mail informando as demandas da sua equipe. A MEDIVA elabora uma proposta institucional detalhada com ementa personalizada, metodologia, carga horária e formato sugerido.
           </p>
         </details>
+
         <details class="group glass-card p-6 rounded-2xl cursor-pointer">
-          <summary class="flex justify-between items-center font-bold text-lg text-brand-navy list-none">
-            Os participantes recebem certificado e materiais?
-            <span class="transition group-open:rotate-45 text-brand-gold text-2xl">+</span>
+          <summary class="flex justify-between items-center gap-4 font-semibold text-base text-brand-navy list-none">
+            <span>Os participantes recebem certificado e materiais?</span>
+            <span class="transition-transform duration-200 group-open:rotate-45 text-brand-gold text-xl leading-none">+</span>
           </summary>
-          <p class="text-slate-600 mt-4 leading-relaxed">
+          <p class="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
             Sim. Todos os participantes recebem materiais de apoio práticos (guias, fluxogramas, checklists) e Certificado MEDIVA de conclusão/participação conforme a carga horária e os critérios definidos para a capacitação.
           </p>
         </details>
@@ -1306,68 +1128,66 @@
   </section>
 
   <!-- Contato -->
-  <section id="contato" class="section-padding bg-brand-navy relative overflow-hidden">
-    <div class="container-custom relative z-10">
-      <div class="bg-white/10 backdrop-blur-md rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-white/10">
+  <section id="contato" class="section-padding bg-brand-navy">
+    <div class="container-custom">
+      <div class="bg-white/[0.06] rounded-3xl overflow-hidden flex flex-col lg:flex-row border border-white/10 reveal-up">
         <!-- Photo -->
-        <div class="lg:w-1/2 relative h-64 lg:h-auto min-h-[340px]">
-          <img src="/assets/contato_novo.jpeg" alt="Profissionais em ambiente de capacitação" class="absolute inset-0 w-full h-full object-cover object-top" />
-          <div class="absolute inset-0 bg-brand-navy/40"></div>
+        <div class="lg:w-5/12 relative min-h-[280px] lg:min-h-[420px]">
+          <img src="/assets/contato_novo.jpeg" alt="Profissionais em ambiente de capacitação" class="contact-photo absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-brand-navy/30"></div>
         </div>
+
         <!-- Content -->
-        <div class="lg:w-1/2 p-8 md:p-14 flex flex-col justify-between">
+        <div class="lg:w-7/12 p-8 md:p-12 lg:p-14 flex flex-col justify-between">
           <div>
-            <span class="inline-block text-brand-gold font-bold uppercase tracking-widest text-xs mb-3">Atendimento Institucional</span>
+            <span class="inline-block text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-3">Atendimento Institucional</span>
             <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
-              Entre em contato<br/><em class="font-light italic text-brand-gold">com a MEDIVA</em>
+              Entre em contato <em class="font-normal italic text-brand-gold">com a MEDIVA</em>
             </h2>
-            <p class="text-slate-300 mb-8 text-base leading-relaxed">
+            <p class="text-slate-300 mb-8 text-sm md:text-base leading-relaxed">
               Vamos conversar sobre o que sua equipe precisa desenvolver, seja na área da Saúde ou da Educação.
             </p>
-            
+
             <div class="space-y-5 mb-8">
-              <!-- Localização com texto institucional de abrangência nacional -->
               <div class="flex items-start gap-4">
-                <div class="w-11 h-11 rounded-full bg-brand-gold/20 flex items-center justify-center flex-shrink-0 text-brand-gold">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs text-brand-gold font-bold uppercase tracking-wider mb-1">Localização & Atendimento</p>
-                  <p class="text-white text-base font-semibold">Filadélfia - Tocantins</p>
+                  <p class="text-[11px] text-brand-gold font-bold uppercase tracking-wider mb-0.5">Localização & Atendimento</p>
+                  <p class="text-white text-sm md:text-base font-semibold">Filadélfia - Tocantins</p>
                   <p class="text-xs text-slate-300 mt-1 leading-relaxed">
                     A MEDIVA realiza capacitações em diferentes municípios e estados brasileiros, com propostas personalizadas de acordo com as necessidades de cada instituição.
                   </p>
                 </div>
               </div>
 
-              <!-- Telefone / WhatsApp -->
-              <a href="tel:+5567992325513" class="flex items-start gap-4 group hover:bg-white/5 p-2 -ml-2 rounded-xl transition-colors">
-                <div class="w-11 h-11 rounded-full bg-brand-gold/20 flex items-center justify-center flex-shrink-0 text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors">
-                  <i data-lucide="phone" class="w-5 h-5"></i>
+              <a href="tel:+5567992325513" class="flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs text-brand-gold font-bold uppercase tracking-wider mb-1">Telefone / WhatsApp</p>
-                  <p class="text-white text-base font-semibold">(67) 99232-5513</p>
+                  <p class="text-[11px] text-brand-gold font-bold uppercase tracking-wider">Telefone / WhatsApp</p>
+                  <p class="text-white text-sm md:text-base font-semibold group-hover:text-brand-gold transition-colors">(67) 99232-5513</p>
                 </div>
               </a>
 
-              <!-- E-mail -->
-              <a href="mailto:institutomediva@gmail.com" class="flex items-start gap-4 group hover:bg-white/5 p-2 -ml-2 rounded-xl transition-colors">
-                <div class="w-11 h-11 rounded-full bg-brand-gold/20 flex items-center justify-center flex-shrink-0 text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors">
-                  <i data-lucide="mail" class="w-5 h-5"></i>
+              <a href="mailto:institutomediva@gmail.com" class="flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <p class="text-xs text-brand-gold font-bold uppercase tracking-wider mb-1">E-mail</p>
-                  <p class="text-white text-base font-semibold">institutomediva@gmail.com</p>
+                  <p class="text-[11px] text-brand-gold font-bold uppercase tracking-wider">E-mail</p>
+                  <p class="text-white text-sm md:text-base font-semibold group-hover:text-brand-gold transition-colors">institutomediva@gmail.com</p>
                 </div>
               </a>
             </div>
           </div>
-          
+
           <div>
-            <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Conheci%20a%20MEDIVA%20pelo%20site%20e%20gostaria%20de%20uma%20proposta%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" class="btn-primary w-full shadow-brand-gold/30">
+            <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Conheci%20a%20MEDIVA%20pelo%20site%20e%20gostaria%20de%20uma%20proposta%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn-primary w-full">
               Solicitar proposta pelo WhatsApp
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
             </a>
             <p class="text-center text-xs text-slate-400 mt-3">Atendimento direto com a coordenação da MEDIVA.</p>
           </div>
@@ -1377,36 +1197,31 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#0A101D] pt-20 pb-8 text-slate-400 relative overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent"></div>
-    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[800px] h-48 bg-brand-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
-    
-    <div class="container-custom relative z-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
-        
-        <!-- Coluna 1: Marca e Posicionamento -->
-        <div class="flex flex-col gap-5 lg:col-span-2">
+  <footer class="bg-[#0A101D] pt-16 pb-8 text-slate-400 border-t border-white/5">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+
+        <!-- Coluna 1: Marca -->
+        <div class="flex flex-col gap-4 lg:col-span-2">
           <div class="flex items-center gap-3">
-            <img src="/assets/mediva-logo-new.png" alt="Logo MEDIVA" class="h-11 w-auto drop-shadow-[0_0_8px_rgba(255,255,255,0.1)]" />
+            <img src="/assets/mediva-logo-new.png" alt="Logo MEDIVA" class="h-10 w-auto" />
             <div class="flex flex-col">
-              <span class="text-white font-heading font-extrabold text-xl tracking-tight leading-none">Instituto MEDIVA</span>
+              <span class="text-white font-heading font-extrabold text-lg tracking-tight leading-none">Instituto MEDIVA</span>
               <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold mt-1">Capacitação e Desenvolvimento Profissional</span>
             </div>
           </div>
-          <p class="text-sm leading-relaxed text-slate-400 max-w-md">
+          <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
             Capacitações presenciais e híbridas para profissionais, equipes e instituições das áreas da Saúde e da Educação.
           </p>
-          <div class="text-amber-200/90 italic font-medium text-base">
-            "Educar hoje. Transformar sempre."
-          </div>
+          <a href="https://pay.kiwify.com.br/vjmqoqd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-gold hover:text-white transition-colors w-fit mt-1">
+            <span>Manual SOAP na Atenção Primária (Kiwify)</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
         </div>
 
-        <!-- Coluna 2: Capacitações em Saúde -->
+        <!-- Coluna 2: Saúde -->
         <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-            Saúde
-          </h4>
+          <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Saúde</h4>
           <ul class="flex flex-col gap-2.5 text-xs">
             <li><a href="/programas/atencao-primaria.html" class="hover:text-brand-gold transition-colors">Atenção Primária e Saúde da Família</a></li>
             <li><a href="/programas/urgencias.html" class="hover:text-brand-gold transition-colors">Urgências e Emergências na APS</a></li>
@@ -1417,12 +1232,9 @@
           </ul>
         </div>
 
-        <!-- Coluna 3: Capacitações em Educação -->
+        <!-- Coluna 3: Educação -->
         <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
-            Educação
-          </h4>
+          <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Educação</h4>
           <ul class="flex flex-col gap-2.5 text-xs">
             <li><a href="/programas/primeiros-socorros-escolar.html" class="hover:text-brand-gold transition-colors">Primeiros Socorros no Amb. Escolar</a></li>
             <li><a href="/programas/tea-tdah-escolar.html" class="hover:text-brand-gold transition-colors">TEA e TDAH no Ambiente Escolar</a></li>
@@ -1433,12 +1245,9 @@
           </ul>
         </div>
 
-        <!-- Coluna 4: Contato & Localização -->
+        <!-- Coluna 4: Contato -->
         <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-5 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-            Contato
-          </h4>
+          <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Contato</h4>
           <ul class="flex flex-col gap-3 text-xs">
             <li class="flex items-start gap-2">
               <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
@@ -1457,50 +1266,47 @@
               </a>
             </li>
             <li>
-              <a href="https://www.institutomediva.com.br" target="_blank" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+              <a href="https://www.institutomediva.com.br" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
                 <i data-lucide="globe" class="w-4 h-4 text-brand-gold flex-shrink-0"></i>
                 www.institutomediva.com.br
               </a>
             </li>
           </ul>
-          
-          <div class="flex items-center gap-3 mt-6">
-            <a href="https://instagram.com/institutomediva" target="_blank" aria-label="Instagram da MEDIVA" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-navy hover:scale-110 transition-all duration-300">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+
+          <div class="flex items-center gap-2.5 mt-5">
+            <a href="https://instagram.com/institutomediva" target="_blank" rel="noopener noreferrer" aria-label="Instagram da MEDIVA" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-navy transition-colors">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
             </a>
-            <a href="https://wa.me/5567992325513" target="_blank" aria-label="WhatsApp da MEDIVA" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#25D366] hover:text-white hover:scale-110 transition-all duration-300">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <a href="https://wa.me/5567992325513" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da MEDIVA" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#25D366] transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
             </a>
           </div>
         </div>
 
       </div>
-      
+
       <!-- Bottom Bar -->
-      <div class="border-t border-white/10 pt-8 flex flex-col lg:flex-row justify-between items-center gap-6 text-xs text-slate-500">
-        <div class="flex flex-col md:flex-row items-center gap-2 md:gap-6 text-center md:text-left">
+      <div class="border-t border-white/10 pt-6 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div class="flex flex-col md:flex-row items-center gap-2 md:gap-5 text-center md:text-left">
           <p>&copy; 2026 Instituto MEDIVA. Todos os direitos reservados.</p>
-          <span class="hidden md:inline text-white/20">|</span>
-          <p><span class="text-slate-300 font-medium">Coordenação Científica: Dra. Divina Maria Corrêa — CRM-TO 9439</span></p>
+          <span class="hidden md:inline text-white/15">|</span>
+          <p class="text-slate-300 font-medium">Coordenação Científica: Dra. Divina Maria Corrêa — CRM-TO 9439</p>
         </div>
-        <a href="#inicio" class="text-xs font-semibold hover:text-white flex items-center gap-2 transition-colors group">
-          Voltar ao início 
-          <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-brand-gold group-hover:text-brand-navy transition-all">
-            <i data-lucide="arrow-up" class="w-3 h-3"></i>
-          </span>
+        <a href="#inicio" class="text-xs font-medium hover:text-white flex items-center gap-2 transition-colors">
+          Voltar ao início
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
         </a>
       </div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Conheci%20a%20MEDIVA%20pelo%20site%20e%20gostaria%20de%20uma%20proposta%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" aria-label="Converse pelo WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 hover:shadow-2xl transition-transform duration-300 flex items-center justify-center">
-    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <a href="https://wa.me/5567992325513?text=Ol%C3%A1%21%20Conheci%20a%20MEDIVA%20pelo%20site%20e%20gostaria%20de%20uma%20proposta%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="Converse pelo WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
     </svg>
   </a>
 
-  <!-- Script setup using vite -->
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,10 +6,12 @@
 
 @layer base {
   html {
-    scroll-behavior: initial; /* Lenis will handle this */
+    scroll-behavior: initial; /* Lenis handles smooth scroll */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply font-sans text-brand-text bg-brand-white antialiased overflow-x-hidden;
+    @apply font-sans text-brand-text bg-brand-white antialiased overflow-x-hidden selection:bg-brand-gold/25 selection:text-brand-navy;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading text-brand-title tracking-tight;
@@ -18,36 +20,38 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-gold text-brand-navy font-semibold rounded-lg transition-all duration-300 hover:bg-brand-gold-hover hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-brand-gold text-brand-navy font-semibold rounded-xl transition-all duration-300 ease-out hover:bg-brand-gold-hover hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold;
   }
-  
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-brand-navy text-brand-navy font-semibold rounded-lg transition-all duration-300 hover:bg-brand-navy hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-navy;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-brand-navy/80 text-brand-navy font-semibold rounded-xl transition-all duration-300 ease-out hover:bg-brand-navy hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-navy;
   }
-  
+
   .section-padding {
-    @apply py-20 md:py-32;
+    @apply py-20 md:py-28;
   }
-  
+
   .container-custom {
-    @apply max-w-7xl mx-auto px-6 md:px-8;
+    @apply max-w-6xl mx-auto px-6 md:px-8;
   }
-  
+
   .glass-card {
-    @apply bg-white/50 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.04)];
+    @apply bg-white border border-slate-200/70 shadow-[0_2px_16px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out;
   }
-  
+
+  .minimal-card {
+    @apply bg-white border border-slate-200/75 rounded-2xl transition-all duration-300 ease-out hover:border-slate-300/90 hover:shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] hover:-translate-y-0.5;
+  }
+
   /* Utilities for GSAP animation */
   .reveal-up {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(24px);
   }
-  
+
   .reveal-fade {
     opacity: 0;
   }
-  
-
 }
 
 /* Keep the navigation legible over the blue hero, then return to navy on the white header. */
@@ -57,31 +61,42 @@
   color: #fff;
 }
 
+#main-header.bg-transparent > .container-custom .dropdown-panel a {
+  color: #0f172a;
+}
+
 #main-header.bg-transparent > .container-custom .btn-secondary {
-  border-color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 #main-header.bg-transparent > .container-custom .btn-secondary:hover {
   background-color: #fff;
+  border-color: #fff;
   color: #0f172a;
 }
 
-#main-header.bg-transparent > .container-custom nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+#main-header.bg-transparent > .container-custom nav > a:hover,
+#main-header.bg-transparent > .container-custom nav > div > a:hover {
+  opacity: 0.85;
 }
 
 #main-header.bg-transparent > .container-custom img {
   filter: brightness(0) invert(1);
 }
 
-/* The brand gold remains an accent; this darker shade is for text on light surfaces. */
+/* Accessible gold tone for text on light surfaces */
 section.bg-brand-white .text-brand-gold,
 section.bg-brand-offwhite .text-brand-gold,
 section.bg-white .text-brand-gold {
-  color: #806b1e;
+  color: #8c7420;
 }
 
+/* Minimalist accordion smooth feel */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Legacy program carousel support for internal pages if needed */
 .program-card a:hover,
 .program-prev:hover,
 .program-next:hover {
@@ -135,29 +150,14 @@ section.bg-white .text-brand-gold {
   padding: 20px;
 }
 
-.program-card .card-details > p {
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.program-card .card-details span {
-  font-size: 0.75rem;
-}
-
-.program-card .card-details ul,
-.program-card .card-details a {
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
 .program-card.is-active {
   background-color: #ffffff;
   border-color: #c5b358;
-  box-shadow: 0 20px 40px -15px rgba(197, 179, 88, 0.45);
+  box-shadow: 0 20px 40px -15px rgba(197, 179, 88, 0.35);
 }
 
 .program-card.is-active h3 {
-  color: #806b1e;
+  color: #8c7420;
 }
 
 @media (min-width: 768px) {
@@ -189,7 +189,6 @@ section.bg-white .text-brand-gold {
   cursor: pointer;
 }
 
-/* On the active card, the select button must not block interactive elements or links */
 .program-card.is-active .program-select {
   pointer-events: none;
 }
@@ -205,20 +204,6 @@ section.bg-white .text-brand-gold {
   cursor: pointer;
 }
 
-.program-card:has(:focus-visible) {
-  outline: 2px solid #c5b358;
-  outline-offset: 3px;
-}
-
-.program-select:focus-visible {
-  outline: none;
-}
-
-.program-card:not(.is-active):hover {
-  border-color: #c5b358;
-  box-shadow: 0 16px 32px -16px rgb(15 23 42 / 25%);
-}
-
 .program-counter {
   color: #0f172a;
   font-size: 15px;
@@ -232,8 +217,8 @@ section.bg-white .text-brand-gold {
 
 @media (max-width: 767px) {
   a.fixed[href^="https://wa.me/"] {
-    bottom: 12px;
-    right: 12px;
+    bottom: 16px;
+    right: 16px;
     padding: 12px;
   }
 
@@ -252,7 +237,8 @@ section.bg-white .text-brand-gold {
 @media (prefers-reduced-motion: reduce) {
   .program-card,
   .program-card .card-icon,
-  .program-card h3 {
+  .program-card h3,
+  .minimal-card {
     transition: none;
   }
 }

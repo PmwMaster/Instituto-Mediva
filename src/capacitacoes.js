@@ -5,7 +5,6 @@ export function initCapacitacoesHub() {
   const hub = document.getElementById('capacitacoes-hub');
   if (!hub) return;
 
-  // DOM Elements
   const tabs = hub.querySelectorAll('[data-filter-tab]');
   const searchInput = hub.querySelector('#capacitacoes-search');
   const searchClear = hub.querySelector('#capacitacoes-search-clear');
@@ -15,7 +14,6 @@ export function initCapacitacoesHub() {
   const emptyState = hub.querySelector('#capacitacoes-empty');
   const emptyResetBtn = hub.querySelector('#capacitacoes-empty-reset');
 
-  // Carousel controls
   const carouselControls = hub.querySelector('#carousel-controls');
   const prevBtn = hub.querySelector('#carousel-prev');
   const nextBtn = hub.querySelector('#carousel-next');
@@ -23,16 +21,14 @@ export function initCapacitacoesHub() {
   const counterCurrent = hub.querySelector('#carousel-current');
   const counterTotal = hub.querySelector('#carousel-total');
 
-  // View mode switcher
   const modeCarouselBtn = hub.querySelector('#view-mode-carousel');
   const modeGridBtn = hub.querySelector('#view-mode-grid');
 
-  let activeCategory = 'saude'; // default to saude
+  let activeCategory = 'saude';
   let searchQuery = '';
-  let viewMode = window.innerWidth < 1024 ? 'carousel' : 'grid'; // mobile defaults to carousel for clean UX
+  let viewMode = window.innerWidth < 768 ? 'carousel' : 'grid';
   let activeCardIndex = 0;
 
-  // Check URL hash on initial load
   const initialHash = window.location.hash.toLowerCase();
   if (initialHash === '#educacao') {
     activeCategory = 'educacao';
@@ -42,50 +38,39 @@ export function initCapacitacoesHub() {
     activeCategory = 'saude';
   }
 
-  // Update View Mode UI
   function setViewMode(mode) {
     viewMode = mode;
     if (viewMode === 'carousel') {
-      cardsContainer.classList.remove('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-8');
-      cardsContainer.classList.add('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'gap-6', 'pb-6', 'pt-2', 'px-2', 'no-scrollbar', 'scroll-smooth');
-      cards.forEach(card => {
-        card.classList.add('flex-shrink-0', 'w-[88vw]', 'sm:w-[380px]', 'md:w-[400px]', 'snap-center');
+      cardsContainer.classList.remove('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-6');
+      cardsContainer.classList.add('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'gap-5', 'pb-4', 'pt-1', 'no-scrollbar', 'scroll-smooth');
+      cards.forEach((card) => {
+        card.classList.add('flex-shrink-0', 'w-[86vw]', 'sm:w-[360px]', 'snap-center');
       });
-      if (carouselControls) carouselControls.classList.remove('hidden');
-      if (modeCarouselBtn) {
-        modeCarouselBtn.classList.add('bg-brand-navy', 'text-white');
-        modeCarouselBtn.classList.remove('bg-white', 'text-slate-600');
-      }
-      if (modeGridBtn) {
-        modeGridBtn.classList.remove('bg-brand-navy', 'text-white');
-        modeGridBtn.classList.add('bg-white', 'text-slate-600');
-      }
+      carouselControls?.classList.remove('hidden');
+      modeCarouselBtn?.classList.add('bg-brand-navy', 'text-white');
+      modeCarouselBtn?.classList.remove('text-slate-500');
+      modeGridBtn?.classList.remove('bg-brand-navy', 'text-white');
+      modeGridBtn?.classList.add('text-slate-500');
       updateCarouselUI();
     } else {
-      cardsContainer.classList.remove('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'gap-6', 'pb-6', 'pt-2', 'px-2', 'no-scrollbar', 'scroll-smooth');
-      cardsContainer.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-8');
-      cards.forEach(card => {
-        card.classList.remove('flex-shrink-0', 'w-[88vw]', 'sm:w-[380px]', 'md:w-[400px]', 'snap-center');
+      cardsContainer.classList.remove('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'gap-5', 'pb-4', 'pt-1', 'no-scrollbar', 'scroll-smooth');
+      cardsContainer.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3', 'gap-6');
+      cards.forEach((card) => {
+        card.classList.remove('flex-shrink-0', 'w-[86vw]', 'sm:w-[360px]', 'snap-center');
       });
-      if (carouselControls) carouselControls.classList.add('hidden');
-      if (modeGridBtn) {
-        modeGridBtn.classList.add('bg-brand-navy', 'text-white');
-        modeGridBtn.classList.remove('bg-white', 'text-slate-600');
-      }
-      if (modeCarouselBtn) {
-        modeCarouselBtn.classList.remove('bg-brand-navy', 'text-white');
-        modeCarouselBtn.classList.add('bg-white', 'text-slate-600');
-      }
+      carouselControls?.classList.add('hidden');
+      modeGridBtn?.classList.add('bg-brand-navy', 'text-white');
+      modeGridBtn?.classList.remove('text-slate-500');
+      modeCarouselBtn?.classList.remove('bg-brand-navy', 'text-white');
+      modeCarouselBtn?.classList.add('text-slate-500');
     }
   }
 
-  // Filter cards based on Category and Search Query
   function filterCards(animate = true) {
     const term = searchQuery.trim().toLowerCase();
-    let visibleCount = 0;
     const visibleCards = [];
 
-    cards.forEach(card => {
+    cards.forEach((card) => {
       const category = card.getAttribute('data-category');
       const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
       const text = card.textContent.toLowerCase();
@@ -93,76 +78,65 @@ export function initCapacitacoesHub() {
       const matchesCategory = activeCategory === 'todas' || category === activeCategory;
       const matchesSearch = !term || title.includes(term) || text.includes(term);
 
-      const isVisible = matchesCategory && matchesSearch;
-
-      if (isVisible) {
-        visibleCount++;
+      if (matchesCategory && matchesSearch) {
         visibleCards.push(card);
         card.classList.remove('hidden');
-        if (animate) {
-          gsap.fromTo(card, 
-            { opacity: 0, y: 15 }, 
-            { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' }
-          );
-        } else {
-          card.style.opacity = '1';
-          card.style.transform = 'none';
-        }
       } else {
         card.classList.add('hidden');
       }
     });
 
-    // Update count badge
-    if (countBadge) {
-      countBadge.textContent = `${visibleCount} ${visibleCount === 1 ? 'capacitação' : 'capacitações'}`;
+    if (animate && visibleCards.length > 0) {
+      gsap.fromTo(
+        visibleCards,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.32, stagger: 0.03, ease: 'power2.out', overwrite: 'auto' }
+      );
+    } else {
+      visibleCards.forEach((card) => {
+        card.style.opacity = '1';
+        card.style.transform = 'none';
+      });
     }
 
-    // Toggle Empty state
+    const visibleCount = visibleCards.length;
+    if (countBadge) {
+      countBadge.textContent = `${visibleCount} ${visibleCount === 1 ? 'programa' : 'programas'}`;
+    }
+
     if (emptyState) {
       if (visibleCount === 0) {
         emptyState.classList.remove('hidden');
         emptyState.classList.add('flex');
-        if (carouselControls) carouselControls.classList.add('hidden');
+        carouselControls?.classList.add('hidden');
       } else {
         emptyState.classList.add('hidden');
         emptyState.classList.remove('flex');
-        if (viewMode === 'carousel' && carouselControls) {
-          carouselControls.classList.remove('hidden');
-        }
+        if (viewMode === 'carousel') carouselControls?.classList.remove('hidden');
       }
     }
 
-    // Reset carousel scroll to start
-    if (cardsContainer) {
-      cardsContainer.scrollTo({ left: 0, behavior: 'smooth' });
-    }
+    cardsContainer?.scrollTo({ left: 0, behavior: 'smooth' });
     activeCardIndex = 0;
-    renderDots(visibleCards.length);
-    updateCarouselCounter(1, visibleCards.length);
+    renderDots(visibleCount);
+    updateCarouselCounter(visibleCount > 0 ? 1 : 0, visibleCount);
   }
 
-  // Tab switcher
-  function setActiveTab(category) {
+  function setActiveTab(category, animate = true) {
     activeCategory = category;
-    tabs.forEach(tab => {
-      const tabCategory = tab.getAttribute('data-filter-tab');
-      const isActive = tabCategory === activeCategory;
-      if (isActive) {
-        tab.classList.add('bg-brand-navy', 'text-white', 'shadow-md');
-        tab.classList.remove('bg-white', 'text-slate-700', 'hover:bg-slate-100');
-        tab.setAttribute('aria-selected', 'true');
-      } else {
-        tab.classList.remove('bg-brand-navy', 'text-white', 'shadow-md');
-        tab.classList.add('bg-white', 'text-slate-700', 'hover:bg-slate-100');
-        tab.setAttribute('aria-selected', 'false');
-      }
+    tabs.forEach((tab) => {
+      const isActive = tab.getAttribute('data-filter-tab') === activeCategory;
+      tab.classList.toggle('bg-brand-navy', isActive);
+      tab.classList.toggle('text-white', isActive);
+      tab.classList.toggle('bg-transparent', !isActive);
+      tab.classList.toggle('text-slate-600', !isActive);
+      tab.classList.toggle('hover:text-brand-navy', !isActive);
+      tab.setAttribute('aria-selected', String(isActive));
     });
 
-    filterCards(true);
+    filterCards(animate);
   }
 
-  // Dots rendering for Carousel
   function renderDots(totalVisible) {
     if (!dotsContainer) return;
     dotsContainer.innerHTML = '';
@@ -171,26 +145,22 @@ export function initCapacitacoesHub() {
     for (let i = 0; i < totalVisible; i++) {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${
-        i === activeCardIndex ? 'w-6 bg-brand-gold' : 'w-2 bg-slate-300 hover:bg-slate-400'
+      dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+        i === activeCardIndex ? 'w-6 bg-brand-navy' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
       }`;
       dot.setAttribute('aria-label', `Ir para item ${i + 1}`);
-      dot.addEventListener('click', () => {
-        scrollToCard(i);
-      });
+      dot.addEventListener('click', () => scrollToCard(i));
       dotsContainer.appendChild(dot);
     }
   }
 
   function updateDots(index) {
     if (!dotsContainer) return;
-    const dots = dotsContainer.querySelectorAll('button');
-    dots.forEach((dot, i) => {
-      if (i === index) {
-        dot.className = 'h-2 w-6 bg-brand-gold rounded-full transition-all duration-300 shadow-sm';
-      } else {
-        dot.className = 'h-2 w-2 bg-slate-300 hover:bg-slate-400 rounded-full transition-all duration-300';
-      }
+    dotsContainer.querySelectorAll('button').forEach((dot, i) => {
+      dot.className =
+        i === index
+          ? 'h-1.5 w-6 bg-brand-navy rounded-full transition-all duration-300'
+          : 'h-1.5 w-1.5 bg-slate-300 hover:bg-slate-400 rounded-full transition-all duration-300';
     });
   }
 
@@ -200,7 +170,7 @@ export function initCapacitacoesHub() {
   }
 
   function getVisibleCards() {
-    return cards.filter(c => !c.classList.contains('hidden'));
+    return cards.filter((c) => !c.classList.contains('hidden'));
   }
 
   function scrollToCard(index) {
@@ -211,7 +181,7 @@ export function initCapacitacoesHub() {
     if (targetCard && cardsContainer) {
       const containerLeft = cardsContainer.getBoundingClientRect().left;
       const cardLeft = targetCard.getBoundingClientRect().left;
-      const offset = cardLeft - containerLeft + cardsContainer.scrollLeft - 16;
+      const offset = cardLeft - containerLeft + cardsContainer.scrollLeft;
       cardsContainer.scrollTo({ left: offset, behavior: 'smooth' });
     }
     updateDots(activeCardIndex);
@@ -221,13 +191,13 @@ export function initCapacitacoesHub() {
   function updateCarouselUI() {
     const visibleCards = getVisibleCards();
     renderDots(visibleCards.length);
-    updateCarouselCounter(activeCardIndex + 1, visibleCards.length);
+    updateCarouselCounter(visibleCards.length > 0 ? activeCardIndex + 1 : 0, visibleCards.length);
   }
 
-  // Scroll listener on cards container in carousel mode to update active index
   let isScrollingTimeout;
-  if (cardsContainer) {
-    cardsContainer.addEventListener('scroll', () => {
+  cardsContainer?.addEventListener(
+    'scroll',
+    () => {
       if (viewMode !== 'carousel') return;
       clearTimeout(isScrollingTimeout);
       isScrollingTimeout = setTimeout(() => {
@@ -255,42 +225,29 @@ export function initCapacitacoesHub() {
           updateCarouselCounter(activeCardIndex + 1, visibleCards.length);
         }
       }, 60);
-    }, { passive: true });
-  }
+    },
+    { passive: true }
+  );
 
-  // Prev / Next button clicks
   prevBtn?.addEventListener('click', () => {
     const visibleCards = getVisibleCards();
-    if (activeCardIndex > 0) {
-      scrollToCard(activeCardIndex - 1);
-    } else {
-      scrollToCard(visibleCards.length - 1);
-    }
+    scrollToCard(activeCardIndex > 0 ? activeCardIndex - 1 : visibleCards.length - 1);
   });
 
   nextBtn?.addEventListener('click', () => {
     const visibleCards = getVisibleCards();
-    if (activeCardIndex < visibleCards.length - 1) {
-      scrollToCard(activeCardIndex + 1);
-    } else {
-      scrollToCard(0);
-    }
+    scrollToCard(activeCardIndex < visibleCards.length - 1 ? activeCardIndex + 1 : 0);
   });
 
-  // Tab click listeners
-  tabs.forEach(tab => {
+  tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const category = tab.getAttribute('data-filter-tab');
-      setActiveTab(category);
+      setActiveTab(tab.getAttribute('data-filter-tab'), true);
     });
   });
 
-  // Search input listeners
   searchInput?.addEventListener('input', (e) => {
     searchQuery = e.target.value;
-    if (searchClear) {
-      searchClear.classList.toggle('hidden', searchQuery.length === 0);
-    }
+    searchClear?.classList.toggle('hidden', searchQuery.length === 0);
     filterCards(true);
   });
 
@@ -305,16 +262,15 @@ export function initCapacitacoesHub() {
   emptyResetBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
     searchQuery = '';
-    if (searchClear) searchClear.classList.add('hidden');
-    setActiveTab('todas');
+    searchClear?.classList.add('hidden');
+    setActiveTab('todas', true);
   });
 
-  // Mode switcher listeners
   modeCarouselBtn?.addEventListener('click', () => setViewMode('carousel'));
   modeGridBtn?.addEventListener('click', () => setViewMode('grid'));
 
   // Expandable Quick Topics Accordion on each card
-  cards.forEach(card => {
+  cards.forEach((card) => {
     const toggleBtn = card.querySelector('.btn-toggle-topics');
     const topicsContent = card.querySelector('.card-topics-content');
     const toggleIcon = card.querySelector('.topics-toggle-icon');
@@ -327,59 +283,44 @@ export function initCapacitacoesHub() {
 
         if (!isExpanded) {
           topicsContent.classList.remove('hidden');
-          gsap.fromTo(topicsContent, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.35, ease: 'power2.out' });
+          gsap.fromTo(topicsContent, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.3, ease: 'power2.out' });
           if (toggleIcon) toggleIcon.style.transform = 'rotate(180deg)';
           toggleBtn.querySelector('.topics-label').textContent = 'Ocultar tópicos';
         } else {
-          gsap.to(topicsContent, { 
-            height: 0, 
-            opacity: 0, 
-            duration: 0.25, 
+          gsap.to(topicsContent, {
+            height: 0,
+            opacity: 0,
+            duration: 0.22,
             ease: 'power2.in',
-            onComplete: () => {
-              topicsContent.classList.add('hidden');
-            }
+            onComplete: () => topicsContent.classList.add('hidden'),
           });
           if (toggleIcon) toggleIcon.style.transform = 'rotate(0deg)';
-          toggleBtn.querySelector('.topics-label').textContent = 'Ver tópicos principais';
+          toggleBtn.querySelector('.topics-label').textContent = 'Ver tópicos';
         }
       });
     }
   });
 
-  // Hash Navigation listener: #saude and #educacao from anywhere
   window.addEventListener('hashchange', () => {
     const hash = window.location.hash.toLowerCase();
-    if (hash === '#saude') {
-      setActiveTab('saude');
-    } else if (hash === '#educacao') {
-      setActiveTab('educacao');
-    } else if (hash === '#capacitacoes') {
-      setActiveTab('todas');
-    }
+    if (hash === '#saude') setActiveTab('saude', true);
+    else if (hash === '#educacao') setActiveTab('educacao', true);
+    else if (hash === '#capacitacoes') setActiveTab('todas', true);
   });
 
-  // Intercept any in-page link targeting #saude or #educacao
-  document.querySelectorAll('a[href="#saude"], a[href="/#saude"]').forEach(link => {
-    link.addEventListener('click', () => {
-      setActiveTab('saude');
-    });
+  document.querySelectorAll('a[href="#saude"], a[href="/#saude"]').forEach((link) => {
+    link.addEventListener('click', () => setActiveTab('saude', true));
   });
 
-  document.querySelectorAll('a[href="#educacao"], a[href="/#educacao"]').forEach(link => {
-    link.addEventListener('click', () => {
-      setActiveTab('educacao');
-    });
+  document.querySelectorAll('a[href="#educacao"], a[href="/#educacao"]').forEach((link) => {
+    link.addEventListener('click', () => setActiveTab('educacao', true));
   });
 
-  document.querySelectorAll('a[href="#capacitacoes"], a[href="/#capacitacoes"]').forEach(link => {
-    link.addEventListener('click', () => {
-      setActiveTab('todas');
-    });
+  document.querySelectorAll('a[href="#capacitacoes"], a[href="/#capacitacoes"]').forEach((link) => {
+    link.addEventListener('click', () => setActiveTab('todas', true));
   });
 
-  // Initialize
   setViewMode(viewMode);
-  setActiveTab(activeCategory);
+  setActiveTab(activeCategory, false);
   createIcons({ icons });
 }

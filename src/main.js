@@ -9,37 +9,30 @@ import { createIcons, icons } from 'lucide';
 gs.registerPlugin(ScrollTrigger);
 
 // Initialize Lucide Icons
-createIcons({
-  icons
-});
+createIcons({ icons });
 
-// Initialize Lenis for smooth scrolling
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-  direction: 'vertical', 
-  gestureDirection: 'vertical', 
-  smooth: true,
-  mouseMultiplier: 1,
-  smoothTouch: false,
-  touchMultiplier: 2,
-  infinite: false,
-})
+// Initialize Lenis for fluid, single-loop smooth scrolling synced with GSAP
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis = prefersReducedMotion
+  ? null
+  : new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
+      infinite: false,
+    });
 
-function raf(time) {
-  lenis.raf(time)
-  requestAnimationFrame(raf)
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update);
+  gs.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
+  gs.ticker.lagSmoothing(0);
 }
-
-requestAnimationFrame(raf)
-
-// GSAP ScrollTrigger integration with Lenis
-lenis.on('scroll', ScrollTrigger.update)
-
-gs.ticker.add((time)=>{
-  lenis.raf(time * 1000)
-})
-gs.ticker.lagSmoothing(0)
 
 // Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -60,8 +53,7 @@ mobileMenuBtn?.addEventListener('click', () => {
   setMobileMenuOpen(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
 });
 
-// Close mobile menu on click link
-document.querySelectorAll('#mobile-menu a').forEach(link => {
+document.querySelectorAll('#mobile-menu a').forEach((link) => {
   link.addEventListener('click', () => {
     setMobileMenuOpen(false);
   });
@@ -77,7 +69,7 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
   if (event.matches) setMobileMenuOpen(false);
 });
 
-// Smooth scroll for all internal anchor links using Lenis
+// Smooth scroll for internal anchor links
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
     const href = anchor.getAttribute('href');
@@ -85,47 +77,49 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
     if (href === '#inicio') {
       e.preventDefault();
-      e.stopPropagation();
-      lenis.scrollTo(0, { duration: 1.2 });
+      if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     const targetEl = document.querySelector(href);
     if (targetEl) {
       e.preventDefault();
-      e.stopPropagation();
-      lenis.scrollTo(targetEl, { offset: -20, duration: 1.2 });
+      if (lenis) lenis.scrollTo(targetEl, { offset: -24, duration: 1.0 });
+      else targetEl.scrollIntoView({ behavior: 'smooth' });
     }
   });
 });
 
-// Smart Header scroll effect
+// Smart Header scroll effect (fluid & non-jarring)
 const header = document.getElementById('main-header');
 let lastScrollY = window.scrollY;
+const isTransparentHeader = header?.classList.contains('bg-transparent');
 
-window.addEventListener('scroll', () => {
-  if (!header) return;
-  const currentScrollY = window.scrollY;
-  
-  // At the top of the page
-  if (currentScrollY <= 50) {
-    header.classList.remove('-translate-y-full', 'bg-white/95', 'backdrop-blur-md', 'shadow-soft', 'py-2');
-    header.classList.add('bg-transparent', 'py-4');
-  } 
-  // Scrolling down
-  else if (currentScrollY > lastScrollY) {
-    header.classList.add('-translate-y-full');
-    header.classList.remove('py-4');
-  } 
-  // Scrolling up
-  else {
-    header.classList.remove('-translate-y-full', 'bg-transparent', 'py-4');
-    header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-soft', 'py-2');
-  }
-  
-  lastScrollY = currentScrollY;
-});
+if (header && isTransparentHeader) {
+  window.addEventListener(
+    'scroll',
+    () => {
+      const currentScrollY = window.scrollY;
+      const mobileOpen = mobileMenuBtn?.getAttribute('aria-expanded') === 'true';
 
+      if (currentScrollY <= 40) {
+        header.classList.remove('-translate-y-full', 'bg-white/95', 'backdrop-blur-md', 'shadow-soft', 'border-b', 'border-slate-100', 'py-2.5');
+        header.classList.add('bg-transparent', 'py-4');
+      } else if (currentScrollY > lastScrollY && currentScrollY > 140 && !mobileOpen) {
+        header.classList.add('-translate-y-full');
+      } else {
+        header.classList.remove('-translate-y-full', 'bg-transparent', 'py-4');
+        header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-soft', 'border-b', 'border-slate-100', 'py-2.5');
+      }
+
+      lastScrollY = currentScrollY;
+    },
+    { passive: true }
+  );
+}
+
+// Hide floating WhatsApp when contact or footer is visible
 const floatingWhatsApp = document.querySelector('a.fixed[href^="https://wa.me/"]');
 const contactSection = document.getElementById('contato');
 const footer = document.querySelector('footer');
@@ -137,63 +131,71 @@ if (floatingWhatsApp && contactSection && footer) {
       if (entry.isIntersecting) visibleContactAreas.add(entry.target);
       else visibleContactAreas.delete(entry.target);
     });
-    floatingWhatsApp.style.display = visibleContactAreas.size ? 'none' : '';
+    floatingWhatsApp.style.opacity = visibleContactAreas.size ? '0' : '1';
+    floatingWhatsApp.style.pointerEvents = visibleContactAreas.size ? 'none' : 'auto';
   });
   contactObserver.observe(contactSection);
   contactObserver.observe(footer);
 }
 
-// Animations (Awwwards Style)
+// Fluid, understated animations
 window.addEventListener('DOMContentLoaded', () => {
+  if (!prefersReducedMotion) {
+    // Hero entrance
+    if (document.querySelector('.hero-title') && document.querySelector('.hero-img')) {
+      const heroTl = gs.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .fromTo('.hero-tag', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.1 })
+        .fromTo('.hero-title', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, '-=0.45')
+        .fromTo('.hero-subtitle', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, '-=0.5')
+        .fromTo('.hero-btn', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, '-=0.45')
+        .fromTo('.hero-img', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, '-=0.6');
+    }
 
-  // Hero Animation (Homepage only)
-  if (document.querySelector('.hero-title') && document.querySelector('.hero-img')) {
-    const heroTl = gs.timeline();
-    heroTl.fromTo('.hero-tag', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.2 })
-          .fromTo('.hero-title', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.6")
-          .fromTo('.hero-subtitle', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.6")
-          .fromTo('.hero-btn', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.6")
-          .fromTo('.hero-img', { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "power2.out" }, "-=0.8");
+    // Subtle one-time reveal on scroll (no jittery reverse)
+    document.querySelectorAll('.reveal-up').forEach((el) => {
+      gs.fromTo(
+        el,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    // Staggered grids
+    document.querySelectorAll('.stagger-grid').forEach((grid) => {
+      gs.fromTo(
+        grid.children,
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+    });
+  } else {
+    document.querySelectorAll('.reveal-up, .reveal-fade').forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
   }
-
-  // Reveal elements on scroll
-  const revealElements = document.querySelectorAll('.reveal-up');
-  revealElements.forEach((el) => {
-    gs.fromTo(el, 
-      { y: 50, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
-  });
-
-  // Staggered lists/grids
-  const grids = document.querySelectorAll('.stagger-grid');
-  grids.forEach((grid) => {
-    const items = grid.children;
-    gs.fromTo(items, 
-      { y: 40, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: grid,
-          start: "top 80%",
-        }
-      }
-    );
-  });
 
   initProgramCarousel();
   initCapacitacoesHub();
